@@ -67,6 +67,16 @@ footer .actions{margin-top:18px}
 .project.featured:not([hidden]){grid-column:1/-1;display:grid;grid-template-columns:1fr 1.3fr}
 .featured .art{height:100%;min-height:220px}.featured .art svg{width:320px}.featured .art img{height:100%;max-height:420px;object-fit:cover}.featured .body{align-self:center;padding:30px}
 @media(max-width:700px){.project.featured:not([hidden]){grid-template-columns:1fr}}
+.dh{margin-top:56px;font-size:clamp(28px,3.6vw,42px)}
+.drone{margin-top:22px}.drone h3{margin:0}.drone .view{height:340px}.drone .view canvas{cursor:default}
+.drone .plotbox{background:#17181d}
+.loop{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:0 16px 12px;font-size:14px}
+.loop b{border:1.5px solid var(--sun);border-radius:6px;padding:3px 10px}
+.loop i{width:90px;height:4px;background:repeating-linear-gradient(90deg,var(--teal) 0 8px,transparent 8px 16px);animation:flow .5s linear infinite}
+.loop span{opacity:.8}
+@keyframes flow{to{background-position:16px 0}}
+@media(max-width:900px){.drone .view{height:260px}}
+@media(prefers-reduced-motion:reduce){.loop i{animation:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.project{transition:none}}
 </style></head><body>
 <div class="hero"><div class="wrap">
@@ -83,6 +93,20 @@ footer .actions{margin-top:18px}
 <button class="btn" id="follow" aria-pressed="false" type="button">Follow robot</button><button class="btn" id="pause" type="button">Pause</button><button class="btn" id="reset" type="button">New world</button></span></div>
 </div>
 <p style="margin-top:10px;font-size:14px">A browser animation in the style of Gazebo and RViz, with simulated lidar, mapping and A* path planning.</p>
+<h2 class="dh" id="drone">Drone control demo: SIL and HIL</h2>
+<div class="sim drone" data-mode="sil">
+<div class="bar"><h3>Software-in-the-loop</h3><span><button class="btn gust" type="button">Add wind gust</button><button class="btn hold" type="button">Pause</button></span></div>
+<div class="loop"><b>Controller code</b><i></i><b>Simulated drone</b><span>All in software: ideal sensors, no delay</span></div>
+<div class="views"><div class="view"><canvas class="sky3d" role="img" aria-label="Animated quadrotor following waypoints, Software-in-the-loop"></canvas></div>
+<div class="view plotbox"><canvas class="plot" role="img" aria-label="Live plot of altitude and east position against their setpoints"></canvas></div></div>
+<div class="bar"><span class="err"></span><span>Solid: drone. Dashed: setpoint.</span></div></div>
+<div class="sim drone" data-mode="hil">
+<div class="bar"><h3>Hardware-in-the-loop (emulated)</h3><span><button class="btn gust" type="button">Add wind gust</button><button class="btn hold" type="button">Pause</button></span></div>
+<div class="loop"><b>Flight controller board</b><i></i><b>Real-time simulator</b><span>Adds sensor noise, 40 ms delay, 50 Hz control and motor limits</span></div>
+<div class="views"><div class="view"><canvas class="sky3d" role="img" aria-label="Animated quadrotor following waypoints, Hardware-in-the-loop (emulated)"></canvas></div>
+<div class="view plotbox"><canvas class="plot" role="img" aria-label="Live plot of altitude and east position against their setpoints"></canvas></div></div>
+<div class="bar"><span class="err"></span><span>Solid: drone. Dashed: setpoint.</span></div></div>
+<p style="margin-top:10px;font-size:14px">A concept demo running in your browser with a simplified quadrotor model. No hardware is connected and the numbers are not test results.</p>
 </div></div>
 <main>
 <section class="wrap" id="gnc"><h2>Guidance, navigation and control</h2>
@@ -134,7 +158,7 @@ footer .actions{margin-top:18px}
 /* ========= EDIT THIS PART ========= */
 const ME = {
   name: "Nabeel Nasar",
-  linkedin: "https://linkedin.com/in/nabeel-nasar",  
+  linkedin: "https://linkedin.com/in/nabeel-nasar", 
 };
 // Per project: add a photo or GIF, a code link, a video link
 const MEDIA = {
@@ -358,4 +382,76 @@ reset();
 let last=0; (function loop(now=0){ if(visible&&now-last>30){ last=now; if(!paused)step(); render(); } requestAnimationFrame(loop); })();
 })();
 
-</script></body></html>
+</script><script>
+document.querySelectorAll(".drone").forEach(el => {
+  const hil = el.dataset.mode === "hil", c3 = el.querySelector(".sky3d"), cp = el.querySelector(".plot");
+  const WP = [[2,2,2],[-2,2,3],[-2,-2,1.5],[2,-2,2.5]], DT = .005;   // [east, north, up] in metres
+  let p=[0,0,0], v=[0,0,0], tilt=[0,0], thrust=9.81, I=[0,0,0], cmd=[0,0,9.81], buf=[], hist=[], trail=[];
+  let t=0, n=0, wp=0, ref=[0,0,0], rv=[0,0,0], gust=0, sq=0, count=0, visible=false, paused=matchMedia("(prefers-reduced-motion: reduce)").matches, spin=0;
+  const noise = s => (Math.random()-.5)*2*s, clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+  function step(){
+    t+=DT; n++;
+    // the setpoint glides toward the next waypoint
+    const d=WP[wp].map((w,i)=>w-ref[i]), L=Math.hypot(...d);
+    if(L<.02) wp=(wp+1)%WP.length; else ref=ref.map((r,i)=>r+d[i]/L*Math.min(L,1.1*DT));
+    rv=d.map(x=>L<.02?0:x/L*1.1);
+    // sensors: HIL sees delayed, noisy measurements
+    buf.push([[...p],[...v]]); if(buf.length>(hil?9:1)) buf.shift();
+    if(!hil || n%4===0){                                     // controller: 200 Hz SIL, 50 Hz HIL
+      const [mp,mv]=buf[0], h=hil?4*DT:DT;
+      cmd=[0,1,2].map(i=>{ const e=ref[i]-mp[i]-(hil?noise(.08):0); I[i]=clamp(I[i]+e*h,-2,2);
+        return 4.5*e + 1.2*I[i] - 3.6*(mv[i]+(hil?noise(.25):0)-rv[i]) + (i===2?9.81:0); });
+      if(hil) cmd=[clamp(cmd[0],-4,4),clamp(cmd[1],-4,4),clamp(cmd[2],4,15)];
+    }
+    // plant: first-order attitude and motor lag
+    tilt[0]+=(clamp(cmd[0]/9.81,-.5,.5)-tilt[0])*DT/.12; tilt[1]+=(clamp(cmd[1]/9.81,-.5,.5)-tilt[1])*DT/.12;
+    thrust+=(cmd[2]-thrust)*DT/.06;
+    const a=[9.81*tilt[0]+gust*3, 9.81*tilt[1]+gust*1.5, thrust-9.81].map((x,i)=>x-.15*v[i]);
+    gust*=1-DT*1.2;
+    v=v.map((x,i)=>x+a[i]*DT); p=p.map((x,i)=>x+v[i]*DT); if(p[2]<0){p[2]=0;v[2]=0;}
+    sq=sq*.999+((p[0]-ref[0])**2+(p[1]-ref[1])**2+(p[2]-ref[2])**2)*.001; count++;
+    if(n%10===0){ hist.push([p[2],ref[2],p[0],ref[0]]); if(hist.length>300)hist.shift(); trail.push([...p]); if(trail.length>160)trail.shift(); }
+  }
+  function fit(cv){ const d=Math.min(devicePixelRatio||1,2), w=cv.clientWidth, h=cv.clientHeight, g=cv.getContext("2d");
+    if(cv.width!==Math.round(w*d)){cv.width=Math.round(w*d);cv.height=Math.round(h*d);} g.setTransform(d,0,0,d,0,0); return [g,w,h]; }
+  function scene(){
+    const [g,w,h]=fit(c3), yaw=.6, pit=.45, F=Math.min(h*1.5,w*1.1);
+    const P=([x,y,z])=>{ const X=x*Math.cos(yaw)-y*Math.sin(yaw), Y=x*Math.sin(yaw)+y*Math.cos(yaw), Z=z-1.2;
+      const depth=11+Y*Math.cos(pit)-Z*Math.sin(pit); return [w/2+X/depth*F, h/2-(Z*Math.cos(pit)+Y*Math.sin(pit))/depth*F]; };
+    const line=(pts,c,lw=1,dash=[])=>{ g.strokeStyle=c; g.lineWidth=lw; g.setLineDash(dash); g.beginPath();
+      pts.forEach((q,i)=>{const [x,y]=P(q); i?g.lineTo(x,y):g.moveTo(x,y);}); g.stroke(); g.setLineDash([]); };
+    g.fillStyle="#b4b8c0"; g.fillRect(0,0,w,h);
+    for(let i=-4;i<=4;i++){ line([[i,-4,0],[i,4,0]],"#71757f"); line([[-4,i,0],[4,i,0]],"#71757f"); }
+    line([...WP,WP[0]],"#3b2a8c",1.5,[5,5]);
+    for(const q of WP){ line([[q[0],q[1],0],q],"#8a8e98",1); const [x,y]=P(q); g.fillStyle="#ffc233"; g.beginPath(); g.arc(x,y,5,0,7); g.fill(); }
+    const [sx,sy]=P([p[0],p[1],0]); g.fillStyle="#0004"; g.beginPath(); g.ellipse(sx,sy,18,8,0,0,7); g.fill();
+    if(trail.length>1) line(trail,hil?"#ff4fa3":"#1f6bff",2);
+    const [rx,ry]=P(ref); g.strokeStyle="#00806c"; g.lineWidth=2; g.beginPath(); g.arc(rx,ry,8,0,7); g.stroke();
+    const at=(dx,dy,dz=0)=>[p[0]+dx,p[1]+dy,p[2]+dz-dx*tilt[0]-dy*tilt[1]];
+    const arms=[[.45,.45],[-.45,.45],[-.45,-.45],[.45,-.45]];
+    line([at(...arms[0]),at(...arms[2])],"#1b1b20",5); line([at(...arms[1]),at(...arms[3])],"#1b1b20",5);
+    arms.forEach(([ax,ay],k)=>{ const ring=Array.from({length:17},(_,i)=>at(ax+Math.cos(i/16*6.283)*.24,ay+Math.sin(i/16*6.283)*.24,.08));
+      line(ring,k%3?"#7b4dff":"#ff5a5f",2); line([at(ax+Math.cos(spin)*.22,ay+Math.sin(spin)*.22,.08),at(ax-Math.cos(spin)*.22,ay-Math.sin(spin)*.22,.08)],"#222",1.5); });
+    const [x,y]=P(p); g.fillStyle="#7b4dff"; g.beginPath(); g.arc(x,y,7,0,7); g.fill();
+  }
+  function plot(){
+    const [g,w,h]=fit(cp); g.clearRect(0,0,w,h);
+    [["Altitude (m)",0,1,0,4],["East position (m)",2,3,-3,3]].forEach(([name,a,b,lo,hi],k)=>{
+      const top=k*h/2+24, ph=h/2-36, X=i=>10+i/299*(w-20), Y=val=>top+ph*(1-(val-lo)/(hi-lo));
+      g.fillStyle="#fff"; g.font="13px sans-serif"; g.fillText(name,10,top-8);
+      g.strokeStyle="#3a3c46"; g.lineWidth=1; g.strokeRect(10,top,w-20,ph);
+      for(const [j,col,dash] of [[b,"#00d4b0",[5,4]],[a,hil?"#ff4fa3":"#5b9bff",[]]]){
+        g.strokeStyle=col; g.lineWidth=2; g.setLineDash(dash); g.beginPath(); hist.forEach((r,i)=>i?g.lineTo(X(i),Y(r[j])):g.moveTo(X(i),Y(r[j]))); g.stroke(); g.setLineDash([]); }
+    });
+    el.querySelector(".err").textContent="Simulated tracking error (recent RMS): "+(Math.sqrt(sq)*100).toFixed(0)+" cm";
+  }
+  const btn=el.querySelector(".hold"); btn.textContent=paused?"Play":"Pause";
+  btn.onclick=()=>{ paused=!paused; btn.textContent=paused?"Play":"Pause"; };
+  el.querySelector(".gust").onclick=()=>{ gust=1; if(paused)btn.onclick(); };
+  new IntersectionObserver(e=>visible=e[0].isIntersecting).observe(el);
+  addEventListener("resize",()=>{scene();plot();});
+  for(let i=0;i<1200;i++) step(); scene(); plot();
+  let last=0; (function loop(now=0){ if(visible&&!paused&&now-last>30){ last=now; for(let i=0;i<7;i++)step(); spin+=1.3; scene(); plot(); } requestAnimationFrame(loop); })();
+});
+</script>
+</body></html>
