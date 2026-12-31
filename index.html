@@ -1,12 +1,355 @@
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Your Name</title>
-  </head>
-  <body>
-    <h1>Your Name</h1>
-    <p>Projects, publications, and contact.</p>
-  </body>
-</html>
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Robotics and GNC engineer | ROS2, HIL, SIL</title>
+<meta name="description" content="I design and build custom robots from scratch into full prototypes using ROS2.">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1d1645;--night:#2a1a6e;--coral:#ff5a5f;--sun:#ffc233;--teal:#00bfa6;--sky:#2e9bff;--violet:#7b4dff;--pink:#ff4fa3}
+.coral{--c:var(--coral)}.sun{--c:var(--sun)}.teal{--c:var(--teal)}.sky{--c:var(--sky)}.violet{--c:var(--violet)}.pink{--c:var(--pink)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:#f7f5ff;color:var(--ink);font:17px/1.6 "IBM Plex Sans",system-ui,sans-serif}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;line-height:1.1}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.wrap{max-width:1180px;margin:auto;padding-left:22px;padding-right:22px}
+.hero{background:linear-gradient(135deg,#2a1a6e 0%,#5b2bbf 55%,#c23a8c 100%);color:#fff;padding-bottom:56px}
+nav{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding-top:18px}
+nav a{color:#fff;text-decoration:none;font-weight:600}
+nav div{display:flex;gap:22px}
+h1{font-size:clamp(38px,6.4vw,82px);font-weight:800;font-stretch:118%;letter-spacing:-.02em;max-width:15em;margin-top:52px}
+.lead{font-size:20px;max-width:36em;margin:18px 0 24px}
+.actions{display:flex;gap:12px;flex-wrap:wrap}
+.btn{font:600 15px "IBM Plex Sans",sans-serif;padding:11px 22px;border-radius:40px;border:2px solid currentColor;background:none;color:inherit;text-decoration:none;cursor:pointer}
+.btn.solid{background:var(--sun);border-color:var(--sun);color:var(--ink)}
+.btn[aria-pressed=true]{background:var(--violet);border-color:var(--violet);color:#fff}
+.sim{margin-top:36px;border-radius:14px;overflow:hidden;background:#2b2d31;box-shadow:0 30px 60px -20px #0b0530}
+.views{display:grid;grid-template-columns:2fr 1fr;gap:3px}
+.view{position:relative;height:500px;background:#9da1a8;min-width:0}
+.view canvas{display:block;width:100%;height:100%;cursor:crosshair;touch-action:pan-y}
+.tag{position:absolute;left:10px;top:10px;background:#1c1d21d9;color:#fff;font-size:13px;padding:3px 10px;border-radius:4px;pointer-events:none}
+#mapbox{background:#4c4f55}
+.bar{display:flex;gap:12px;justify-content:space-between;align-items:center;flex-wrap:wrap;padding:12px 16px;font-size:15px}
+.bar .btn{padding:4px 14px;font-size:14px;margin-left:6px}
+section.wrap{padding-top:80px}
+h2{font-size:clamp(30px,4.4vw,50px);font-stretch:115%;font-weight:800;margin-bottom:12px}
+.sub{max-width:38em;margin-bottom:30px}
+.steps{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.steps li{background:color-mix(in srgb,var(--c) 17%,#fff);border-top:7px solid var(--c);border-radius:12px;padding:22px}
+.n{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--c);font:800 18px Archivo,sans-serif;margin-bottom:14px}
+h3{font-size:21px;margin-bottom:8px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin-top:14px}
+.tags li{font-size:14px;background:#fff;border:1.5px solid color-mix(in srgb,var(--c) 55%,#fff);border-radius:20px;padding:1px 11px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px;color:var(--violet)}
+.projects{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.project{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 12px 30px -18px color-mix(in srgb,var(--c) 80%,#000);transition:transform .2s}
+.project:hover{transform:translateY(-5px)}
+.project[hidden]{display:none}
+.art{background:var(--c);height:180px;display:grid;place-items:center;color:var(--ink)}
+.art svg{width:240px;max-width:90%}.art .hi{stroke:#fff;stroke-width:3}
+.art img{width:100%;height:100%;object-fit:cover}
+.body{padding:22px}
+.links a{margin-right:16px;font-weight:600;color:var(--violet)}
+.skills{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.skill{border-radius:12px;padding:24px;background:color-mix(in srgb,var(--c) 17%,#fff);border-left:8px solid var(--c)}
+footer{margin-top:90px;background:linear-gradient(120deg,#ff5a5f,#ff4fa3 45%,#7b4dff);color:#fff;padding:60px 0}
+footer .actions{margin-top:18px}
+@media(max-width:900px){.views,.skills{grid-template-columns:1fr}.view{height:340px}.steps,.projects{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.steps,.projects{grid-template-columns:1fr}}
+.gnc{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.flowtitle{margin:40px 0 16px}
+.flow{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:26px}
+.flow li{position:relative;background:#fff;border-bottom:7px solid var(--c);border-radius:12px;padding:20px}
+.flow li+li::before{content:"";position:absolute;left:-19px;top:28px;border:7px solid transparent;border-left:11px solid var(--violet)}
+.proof{list-style:none;display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.proof li{background:#fff;border-radius:10px;padding:16px 18px}
+@media(max-width:900px){.gnc,.proof{grid-template-columns:1fr}.flow{grid-template-columns:1fr;gap:28px}.flow li+li::before{left:24px;top:-23px;transform:rotate(90deg)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.project{transition:none}}
+</style></head><body>
+<div class="hero"><div class="wrap">
+<nav><a href="#" data-name>Nabeel Nasar</a><div><a href="#gnc">GNC</a><a href="#build">How I build</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#contact">Contact</a></div></nav>
+<h1>I build custom robots from scratch with ROS2</h1>
+<p class="lead">From a blank CAD file to a working prototype: mechanics, electronics, embedded code, mapping and autonomous navigation. I'm a robotics engineer focused on guidance, navigation and control, and a university instructor in mechatronics and mechanical engineering.</p>
+<div class="actions"><a class="btn solid" href="#projects">See my robots</a><span class="actions" data-contact></span></div>
+<div class="sim">
+<div class="views">
+<div class="view"><canvas id="world" aria-label="3D simulation of a mobile robot exploring a warehouse with lidar. Drag to rotate, click the floor to send the robot."></canvas><span class="tag">Simulated world (drag to rotate)</span></div>
+<div class="view" id="mapbox"><canvas id="map" aria-label="Map the robot is building from lidar"></canvas><span class="tag">SLAM map</span></div>
+</div>
+<div class="bar"><span id="status" aria-live="polite">Click the floor or the map to send the robot there.</span><span><span id="pct"></span>
+<button class="btn" id="follow" aria-pressed="false" type="button">Follow robot</button><button class="btn" id="pause" type="button">Pause</button><button class="btn" id="reset" type="button">New world</button></span></div>
+</div>
+<p style="margin-top:10px;font-size:14px">A browser animation in the style of Gazebo and RViz, with simulated lidar, mapping and A* path planning.</p>
+</div></div>
+<main>
+<section class="wrap" id="gnc"><h2>Guidance, navigation and control</h2>
+<p class="sub">I model a system, design its estimators and controllers, then prove them in software-in-the-loop and hardware-in-the-loop testing before they run on the real machine.</p>
+<div class="gnc">
+<div class="skill coral"><h3>Guidance</h3><p>Planning where the vehicle should go and replanning as it learns more.</p><ul class="tags"><li>Path planning</li><li>Autonomous navigation</li><li>Mobile robots</li><li>Robotic manipulators</li></ul></div>
+<div class="skill teal"><h3>Navigation</h3><p>Estimating where it is and what is around it from noisy sensors.</p><ul class="tags"><li>Kalman filter</li><li>Extended Kalman filter</li><li>Hybrid estimation filters</li><li>Sensor fusion</li><li>Target tracking</li><li>Mapping</li></ul></div>
+<div class="skill violet"><h3>Control</h3><p>Making it follow the plan, stay stable and reject disturbances.</p><ul class="tags"><li>PID</li><li>State space</li><li>Model-based control</li><li>Adaptive control</li><li>Hybrid control</li><li>AI control</li><li>Disturbance rejection</li></ul></div>
+</div>
+<h3 class="flowtitle">From model to hardware</h3>
+<ol class="flow">
+<li class="sky"><h3>Model</h3><p>Mathematical models and dynamic simulations in MATLAB and Simulink that predict closed-loop performance, including in harsh operating environments.</p></li>
+<li class="sun"><h3>Software-in-the-loop</h3><p>Controllers and estimators exercised against the simulated plant before any hardware is involved.</p></li>
+<li class="pink"><h3>Hardware-in-the-loop</h3><p>HIL design, tuning, calibration and testing on dSPACE, against stability margin and response-time targets.</p></li>
+<li class="teal"><h3>Real system</h3><p>Real-time control loops in C/C++ on embedded microcontrollers, with data acquisition from IMUs, gyroscopes and accelerometers.</p></li>
+</ol>
+<h3 class="flowtitle">GNC work you can ask me about</h3>
+<ul class="proof">
+<li><b>Flight control:</b> MCAS optimization with a Kalman filter and observer-based full state feedback for theoretical redundancy.</li>
+<li><b>Motion control:</b> 24 V DC motor position control with disturbance rejection on dSPACE.</li>
+<li><b>Autonomous navigation:</b> a food delivery robot using a depth camera, IMU and encoders with ROS.</li>
+<li><b>Research:</b> master's thesis on hybrid deep reinforcement learning.</li>
+</ul></section>
+<section class="wrap" id="build"><h2>From scratch to full prototype</h2><p class="sub">I take a robot through every layer, so the hardware and software are designed for each other.</p><ol class="steps"><li class="coral"><span class="n">1</span><h3>Design the body</h3><p>Chassis, mounts and mechanisms modelled in CAD.</p><ul class="tags"><li>SolidWorks</li><li>AutoCAD</li></ul></li><li class="sun"><span class="n">2</span><h3>Wire the electronics</h3><p>Motors, encoders, sensors and compute integrated on embedded boards.</p><ul class="tags"><li>Raspberry Pi</li><li>ESP32</li><li>Arduino</li></ul></li><li class="teal"><span class="n">3</span><h3>Model and simulate</h3><p>The robot described and tested virtually before it drives.</p><ul class="tags"><li>URDF</li><li>Gazebo</li><li>MATLAB &amp; Simulink</li></ul></li><li class="sky"><span class="n">4</span><h3>Write the ROS2 software</h3><p>Real-time control loops, drivers and sensor fusion.</p><ul class="tags"><li>ROS2</li><li>C/C++</li><li>PID</li><li>EKF</li></ul></li><li class="violet"><span class="n">5</span><h3>Map and navigate</h3><p>The robot builds a map, localizes itself and plans its own paths.</p><ul class="tags"><li>SLAM</li><li>Path planning</li><li>Autonomy</li></ul></li><li class="pink"><span class="n">6</span><h3>Test the prototype</h3><p>Tuning, calibration and hardware-in-the-loop testing.</p><ul class="tags"><li>HIL</li><li>dSPACE</li><li>Data acquisition</li></ul></li></ol></section>
+<section class="wrap" id="projects"><h2>Projects</h2>
+<div class="filters" role="group" aria-label="Filter projects"><button class="btn" data-f="all" aria-pressed="true">All</button><button class="btn" data-f="mobile" aria-pressed="false">Mobile robots</button><button class="btn" data-f="ai" aria-pressed="false">AI</button><button class="btn" data-f="control" aria-pressed="false">Control</button></div>
+<div class="projects"><article class="project coral" data-cat="mobile" data-key="delivery"><div class="art"><svg viewBox="0 0 200 120" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="58" y="42" width="84" height="48" rx="6"/><path d="M58 62h84M86 42V30h28v12"/><circle cx="76" cy="96" r="9"/><circle cx="124" cy="96" r="9"/><circle cx="100" cy="30" r="3"/><path class="hi" d="M112 24q14 6 14 22M120 16q22 10 22 34"/></svg></div>
+<div class="body"><h3>Autonomous food delivery robot</h3><p>A delivery robot designed and built on real hardware, fusing depth camera, IMU and encoder data for ROS on a Raspberry Pi, with an Arduino handling the low-level side.</p><ul class="tags"><li>ROS</li><li>Raspberry Pi</li><li>Depth camera</li><li>IMU</li><li>Encoders</li><li>Arduino</li></ul><p class="links"></p></div></article>
+<article class="project violet" data-cat="ai" data-key="pick"><div class="art"><svg viewBox="0 0 200 120" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M40 104h60M70 104V88l14-42 46-8 18 22"/><circle cx="70" cy="88" r="6"/><circle cx="84" cy="46" r="6"/><circle cx="130" cy="38" r="6"/><path d="M148 60l-9 10m9-10l12 6"/><path class="hi" d="M140 84h22v20h-22z"/><path class="hi" d="M22 40v12M31 32v28M40 42v8"/></svg></div>
+<div class="body"><h3>Voice-controlled pick-and-place robot</h3><p>A manipulator that uses machine learning and voice recognition to pick and place objects, running on embedded hardware.</p><ul class="tags"><li>Edge Impulse</li><li>Nano 33 BLE</li><li>OV7670 camera</li><li>Voice recognition</li></ul><p class="links"></p></div></article>
+<article class="project teal" data-cat="ai control" data-key="irrigation"><div class="art"><svg viewBox="0 0 200 120" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M100 104V62M100 76c-22 0-30-14-30-24 18 0 30 8 30 24zM100 66c0-18 12-28 32-28 0 18-12 28-32 28z"/><path d="M40 104h120"/><path class="hi" d="M48 20q-10 14 0 18 10-4 0-18zM150 16q-8 12 0 15 8-3 0-15z"/></svg></div>
+<div class="body"><h3>AI and IoT smart irrigation</h3><p>An irrigation system that drives a 12 V DC motor through a fuzzy PI controller running on a Raspberry Pi.</p><ul class="tags"><li>Fuzzy PI</li><li>Raspberry Pi</li><li>IoT</li><li>12 V DC motor</li></ul><p class="links"></p></div></article>
+<article class="project sky" data-cat="control" data-key="motor"><div class="art"><svg viewBox="0 0 200 120" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M28 14v90h150"/><path d="M28 44h150" stroke-dasharray="3 6"/><path class="hi" d="M28 104C48 104 50 26 70 26s18 30 34 30 14-18 26-18 12 6 48 6"/></svg></div>
+<div class="body"><h3>DC motor position control</h3><p>Position control of a 24 V DC motor with disturbance rejection, implemented and tested on dSPACE hardware.</p><ul class="tags"><li>dSPACE</li><li>Disturbance rejection</li><li>24 V DC motor</li></ul><p class="links"></p></div></article>
+<article class="project pink" data-cat="ai control" data-key="glucose"><div class="art"><svg viewBox="0 0 200 120" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M24 14v90h154"/><path d="M24 46h154M24 78h154" stroke-dasharray="3 6"/><path class="hi" d="M28 92c12-2 16-72 34-70s18 56 38 58 20-20 36-20 20 2 40 2"/></svg></div>
+<div class="body"><h3>Blood glucose regulation</h3><p>AI-based regulation of blood glucose using an adaptive fuzzy PID controller.</p><ul class="tags"><li>Adaptive control</li><li>Fuzzy PID</li></ul><p class="links"></p></div></article>
+<article class="project sun" data-cat="control" data-key="mcas"><div class="art"><svg viewBox="0 0 200 120" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M24 66q6-10 30-10h104q18 2 20 8-4 8-22 8H60z"/><path d="M90 56l30-32h14l-14 32M92 72l26 30h14l-12-30M38 56L30 34h12l16 22"/><path class="hi" d="M150 34q16 6 20 20m0 0l2-11m-2 11l-10-4"/></svg></div>
+<div class="body"><h3>MCAS redundancy study</h3><p>Undergraduate final design project: optimizing the Maneuvering Characteristics Augmentation System with a Kalman filter and observer-based full state feedback for theoretical redundancy.</p><ul class="tags"><li>Kalman filter</li><li>Observer</li><li>State feedback</li></ul><p class="links"></p></div></article>
+</div></section>
+<section class="wrap" id="skills"><h2>Skills</h2><div class="skills"><div class="skill coral"><h3>Robotics</h3><ul class="tags"><li>ROS2</li><li>Guidance navigation and control</li><li>Mapping</li><li>Autonomous navigation</li><li>Mobile robots</li><li>Franka</li><li>Kinova</li><li>Wlkata</li></ul></div><div class="skill teal"><h3>Estimation and control</h3><ul class="tags"><li>Kalman filter</li><li>EKF</li><li>Sensor fusion</li><li>PID</li><li>State space</li><li>Adaptive control</li><li>Model-based control</li><li>AI control</li></ul></div><div class="skill violet"><h3>Hardware and embedded</h3><ul class="tags"><li>C/C++</li><li>Raspberry Pi</li><li>ESP32</li><li>Arduino</li><li>dSPACE</li><li>HIL</li><li>SIL</li></ul></div><div class="skill sky"><h3>Design and software</h3><ul class="tags"><li>SolidWorks</li><li>AutoCAD</li><li>MATLAB</li><li>Simulink</li><li>LabVIEW</li><li>Custom GUI apps</li></ul></div></div></section>
+</main>
+<footer id="contact"><div class="wrap"><h2>Have a robot in mind?</h2><p>Let's talk about prototypes, research or collaboration.</p><div class="actions" data-contact></div><p style="margin-top:28px">© <span id="year"></span> <span data-name>Nabeel Nasar</span></p></div></footer>
+<script>
+/* ========= EDIT THIS PART ========= */
+const ME = {
+  name: "Nabeel Nasar",
+  email: "",      // "you@example.com"
+  github: "",     // "https://github.com/username"
+  linkedin: "",   // "https://linkedin.com/in/username"
+  cv: ""          // "cv.pdf" (upload the file next to index.html)
+};
+// Per project: add a photo or GIF, a code link, a video link
+const MEDIA = {
+  delivery:   { image:"", code:"", video:"" },
+  pick:       { image:"", code:"", video:"" },
+  irrigation: { image:"", code:"", video:"" },
+  motor:      { image:"", code:"", video:"" },
+  glucose:    { image:"", code:"", video:"" },
+  mcas:       { image:"", code:"", video:"" }
+};
+/* ================================== */
+const $$ = s => document.querySelectorAll(s);
+const link = (href, text, cls) => { const a = document.createElement("a"); a.href = href; a.textContent = text; if (cls) a.className = cls; return a; };
+$$("[data-name]").forEach(e => e.textContent = ME.name);
+if (ME.name !== "Nabeel Nasar") document.title = ME.name + " | Robotics engineer";
+year.textContent = new Date().getFullYear();
+$$("[data-contact]").forEach(box => [["email","Email me","mailto:"],["github","GitHub",""],["linkedin","LinkedIn",""],["cv","Download CV",""]]
+  .forEach(([k,t,p]) => ME[k] && box.append(link(p + ME[k], t, "btn"))));
+$$(".project").forEach(card => {
+  const m = MEDIA[card.dataset.key], links = card.querySelector(".links");
+  if (m.image) { const i = new Image(); i.src = m.image; i.alt = card.querySelector("h3").textContent; card.querySelector(".art").replaceChildren(i); }
+  if (m.code) links.append(link(m.code, "View code"));
+  if (m.video) links.append(link(m.video, "Watch video"));
+});
+$$("[data-f]").forEach(b => b.onclick = () => {
+  $$("[data-f]").forEach(x => x.setAttribute("aria-pressed", x === b));
+  $$(".project").forEach(p => p.hidden = b.dataset.f !== "all" && !p.dataset.cat.split(" ").includes(b.dataset.f));
+});
+
+</script>
+<script>
+
+(async () => {
+const $ = id => document.getElementById(id), mc = $("map"), mg = mc.getContext("2d"), wc = $("world");
+const W = 60, H = 40, C = .4;                    // grid cells and metres per cell
+let grid, seen, objs, bot, goal, path, trail, scan, tick = 0, follow = false, visible = true;
+let paused = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const id = (x,y) => y*W+x, inside = (x,y) => x>=0&&y>=0&&x<W&&y<H, say = t => $("status").textContent = t;
+
+/* ---- world ---- */
+function box(x,y,w,h,type){ objs.push({x,y,w,h,type}); for(let i=x;i<x+w;i++)for(let j=y;j<y+h;j++)grid[id(i,j)]=1; }
+function makeWorld(){
+  grid = new Uint8Array(W*H); seen = new Uint8Array(W*H); objs = [];
+  box(0,0,W,1,"wall"); box(0,H-1,W,1,"wall"); box(0,1,1,H-2,"wall"); box(W-1,1,1,H-2,"wall");
+  box(20,1,1,12,"wall"); box(40,27,1,12,"wall");
+  const free = (x,y,w,h) => { if(x<10&&y<10) return false; for(let i=x-3;i<x+w+3;i++)for(let j=y-3;j<y+h+3;j++) if(inside(i,j)&&grid[id(i,j)]) return false; return true; };
+  const kinds = [["shelf",9,2],["shelf",2,9],["crate",3,3],["barrel",2,2]];
+  for(let n=0,placed=0;n<600&&placed<16;n++){
+    const [t,w,h] = kinds[placed%4], x = 2+Math.random()*(W-w-4)|0, y = 2+Math.random()*(H-h-4)|0;
+    if(free(x,y,w,h)){ box(x,y,w,h,t); placed++; }
+  }
+  bot = {x:5.5,y:5.5,a:0}; goal = null; path = []; trail = [];
+}
+/* ---- lidar, planning, exploration ---- */
+function lidar(){
+  scan = [];
+  for(let k=0;k<180;k++){
+    const a = bot.a+k/180*Math.PI*2; let d=0,x,y,hit=false;
+    while(d<22&&!hit){ d+=.25; x=bot.x+Math.cos(a)*d; y=bot.y+Math.sin(a)*d; if(!inside(x|0,y|0))break; const c=id(x|0,y|0); seen[c]=1; hit=!!grid[c]; }
+    scan.push([x,y,hit]);
+  }
+}
+function blocked(x,y){ for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++) if(!inside(x+i,y+j)||(seen[id(x+i,y+j)]&&grid[id(x+i,y+j)])) return true; return false; }
+function astar(tx,ty){
+  const sx=bot.x|0, sy=bot.y|0, s=id(sx,sy), e=id(tx,ty), cost=new Map([[s,0]]), from=new Map(), open=[[0,sx,sy]], done=new Set();
+  while(open.length){
+    let b=0; for(let i=1;i<open.length;i++) if(open[i][0]<open[b][0]) b=i;
+    const [,x,y]=open.splice(b,1)[0], c=id(x,y);
+    if(c===e){ const p=[]; for(let n=e;n!==s;n=from.get(n)) p.unshift([n%W+.5,(n/W|0)+.5]); return p; }
+    if(done.has(c))continue; done.add(c);
+    for(const [i,j] of [[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]]){
+      const nx=x+i, ny=y+j; if(blocked(nx,ny)||(i&&j&&(blocked(nx,y)||blocked(x,ny))))continue;
+      const n=id(nx,ny), v=cost.get(c)+Math.hypot(i,j);
+      if(v<(cost.get(n)??1e9)){ cost.set(n,v); from.set(n,c); open.push([v+Math.hypot(tx-nx,ty-ny),nx,ny]); }
+    }
+  }
+  return null;
+}
+function explore(){
+  let c=[]; for(let y=2;y<H-2;y++)for(let x=2;x<W-2;x++) if(!seen[id(x,y)]&&!blocked(x,y)) c.push([x,y]);
+  c.sort((p,q)=>Math.hypot(p[0]-bot.x,p[1]-bot.y)-Math.hypot(q[0]-bot.x,q[1]-bot.y));
+  c = c.filter((_,i)=>i%9===0).slice(0,25);
+  for(let n=0;n<30;n++) c.push([2+Math.random()*(W-4)|0, 2+Math.random()*(H-4)|0]);   // then patrol
+  for(const [x,y] of c){ if(blocked(x,y))continue; const p=astar(x,y); if(p&&p.length){ goal={x,y}; path=p; return; } }
+}
+function step(){
+  if(!path.length){ if(goal?.user) say("Goal reached. Exploring again."); explore(); return; }
+  const [tx,ty]=path[0], dx=tx-bot.x, dy=ty-bot.y, d=Math.hypot(dx,dy), turn=Math.atan2(dy,dx)-bot.a;
+  bot.a += Math.atan2(Math.sin(turn),Math.cos(turn))*.3;
+  if(d<=.17){ bot.x=tx; bot.y=ty; path.shift(); } else { bot.x+=dx/d*.17; bot.y+=dy/d*.17; }
+  if(++tick%3===0){
+    lidar(); trail.push([bot.x,bot.y]); if(trail.length>300)trail.shift();
+    if(path.some(([x,y])=>blocked(x|0,y|0))) path=astar(goal.x,goal.y)||[];
+    $("pct").textContent = "Explored " + Math.round(seen.reduce((a,b)=>a+b,0)/(W*H)*100) + "%";
+  }
+}
+function send(x,y){
+  const p = inside(x,y)&&!blocked(x,y)&&astar(x,y);
+  if(!p){ say("That spot is blocked. Try open floor."); return; }
+  goal={x,y,user:true}; path=p; say("Path planned. Driving to your goal.");
+  if(paused) toggle(); render();
+}
+/* ---- 2D map ---- */
+let ms=1, mx=0, my=0;
+function drawMap(){
+  const r=mc.getBoundingClientRect(), d=devicePixelRatio||1;
+  if(mc.width!==Math.round(r.width*d)){ mc.width=Math.round(r.width*d); mc.height=Math.round(r.height*d); }
+  mg.setTransform(d,0,0,d,0,0); mg.clearRect(0,0,r.width,r.height);
+  ms=Math.min((r.width-16)/W,(r.height-16)/H); mx=(r.width-W*ms)/2; my=(r.height-H*ms)/2;
+  mg.translate(mx,my); mg.fillStyle="#767a82"; mg.fillRect(0,0,W*ms,H*ms);
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++) if(seen[id(x,y)]){ mg.fillStyle=grid[id(x,y)]?"#111216":"#e9eaec"; mg.fillRect(x*ms,y*ms,ms+.6,ms+.6); }
+  mg.fillStyle="#ff3d47"; for(const [x,y,h] of scan) if(h) mg.fillRect(x*ms-1.2,y*ms-1.2,2.4,2.4);
+  const line=(p,c,w)=>{ mg.strokeStyle=c; mg.lineWidth=w; mg.beginPath(); p.forEach(([x,y],i)=>i?mg.lineTo(x*ms,y*ms):mg.moveTo(x*ms,y*ms)); mg.stroke(); };
+  if(trail.length) line(trail,"#ffc233",1.5);
+  if(path.length) line([[bot.x,bot.y],...path],"#00bfa6",2.5);
+  mg.save(); mg.translate(bot.x*ms,bot.y*ms); mg.rotate(bot.a); mg.fillStyle="#7b4dff"; mg.beginPath(); mg.moveTo(9,0); mg.lineTo(-6,-6); mg.lineTo(-6,6); mg.fill(); mg.restore();
+}
+mc.onclick = e => { const r=mc.getBoundingClientRect(); send(Math.floor((e.clientX-r.left-mx)/ms), Math.floor((e.clientY-r.top-my)/ms)); };
+
+/* ---- 3D world, drawn on a normal 2D canvas (works without WebGL) ---- */
+const g = wc.getContext("2d");
+let yaw=.35, pitch=.95, down=null, moved=false, solids=[], cam, F, VW, VH, spin=0;
+const look=[0,0], P=(x,y)=>[(x-W/2)*C,(y-H/2)*C];
+const rgb = h => [1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+function prism(pts,y0,y1,col){                   // pts: footprint corners [x,z]
+  const c=rgb(col), n=pts.length, cx=pts.reduce((a,p)=>a+p[0],0)/n, cz=pts.reduce((a,p)=>a+p[1],0)/n, faces=[];
+  pts.forEach((p,i)=>{ const q=pts[(i+1)%n]; let nx=q[1]-p[1], nz=p[0]-q[0];
+    if(nx*((p[0]+q[0])/2-cx)+nz*((p[1]+q[1])/2-cz)<0){ nx=-nx; nz=-nz; }
+    const l=Math.hypot(nx,nz)||1;
+    faces.push({v:[[p[0],y0,p[1]],[q[0],y0,q[1]],[q[0],y1,q[1]],[p[0],y1,p[1]]],n:[nx/l,0,nz/l],k:.75+.17*(nx/l*.6+nz/l*.4),c}); });
+  faces.push({v:pts.map(p=>[p[0],y1,p[1]]),n:[0,1,0],k:1.04,c});
+  return {c:[cx,(y0+y1)/2,cz],faces};
+}
+const block=(x,z,w,d,y0,y1,col)=>prism([[x-w/2,z-d/2],[x+w/2,z-d/2],[x+w/2,z+d/2],[x-w/2,z+d/2]],y0,y1,col);
+const round=(x,z,r,y0,y1,col)=>prism(Array.from({length:14},(_,i)=>[x+Math.cos(i/14*6.283)*r,z+Math.sin(i/14*6.283)*r]),y0,y1,col);
+function rebuild(){
+  solids=[];
+  for(const o of objs){
+    const [x,z]=P(o.x+o.w/2,o.y+o.h/2), w=o.w*C, d=o.h*C;
+    if(o.type==="barrel") solids.push(round(x,z,w/2,0,1,"#00a892"));
+    else if(o.type==="crate") solids.push(block(x,z,w,d,0,.9,"#e8953a"));
+    else {   // long objects are cut into pieces so they overlap correctly
+      const along=o.w>=o.h, len=along?o.w:o.h, size=o.type==="wall"?1:3;
+      for(let i=0;i<len;i+=size){ const k=Math.min(size,len-i);
+        const [px,pz]=P(o.x+(along?i+k/2:o.w/2), o.y+(along?o.h/2:i+k/2)), bw=along?k*C:w, bd=along?d:k*C;
+        if(o.type==="wall") solids.push(block(px,pz,bw,bd,0,.9,"#dcd8e8"));
+        else { const parts=[.2,.7,1.2].map((h,j)=>block(px,pz,bw,bd,h,h+.1,j===1?"#ff5a5f":"#3567d6"));
+          parts.push(block(px,pz,.14,.14,0,1.3,"#ffc233")); solids.push({c:[px,.65,pz],faces:parts.flatMap(p=>p.faces)}); }
+      }
+    }
+  }
+}
+function robot(){
+  const [x,z]=P(bot.x,bot.y), co=Math.cos(bot.a), si=Math.sin(bot.a);
+  const at=(f,s)=>[x+co*f-si*s, z+si*f+co*s];
+  const rect=(f,s,l,w,y0,y1,col)=>prism([at(f-l/2,s-w/2),at(f+l/2,s-w/2),at(f+l/2,s+w/2),at(f-l/2,s+w/2)],y0,y1,col);
+  const parts=[rect(0,-.42,.34,.11,0,.3,"#1b1b20"),rect(0,.42,.34,.11,0,.3,"#1b1b20"),round(x,z,.38,.1,.34,"#7b4dff"),
+    round(x,z,.3,.42,.47,"#e9e6f5"),rect(.26,0,.1,.26,.34,.44,"#222222"),round(x,z,.12,.47,.62,"#222222"),
+    prism([[x+Math.cos(spin)*.14,z+Math.sin(spin)*.14],[x+Math.cos(spin+2.6)*.07,z+Math.sin(spin+2.6)*.07],[x+Math.cos(spin-2.6)*.07,z+Math.sin(spin-2.6)*.07]],.62,.68,"#ff5a5f")];
+  return {c:[x,.35,z],faces:parts.flatMap(p=>p.faces)};
+}
+const toCam = p => { const x=p[0]-cam.p[0], y=p[1]-cam.p[1], z=p[2]-cam.p[2];
+  return [cam.r,cam.u,cam.f].map(a=>a[0]*x+a[1]*y+a[2]*z); };
+function path3(points,close){                    // project, clipping whatever is behind the camera
+  let v=points.map(toCam); const N=.2;
+  const cut=(a,b)=>{ const t=(N-a[2])/(b[2]-a[2]); return [a[0]+(b[0]-a[0])*t, a[1]+(b[1]-a[1])*t, N]; };
+  const out=[]; const n=v.length, segs=close?n:n-1;
+  for(let i=0;i<segs;i++){ const a=v[i], b=v[(i+1)%n];
+    if(a[2]>=N) out.push(a); if((a[2]>=N)!==(b[2]>=N)) out.push(cut(a,b)); }
+  if(!close && n && v[n-1][2]>=N) out.push(v[n-1]);
+  out.forEach((q,i)=>{ const sx=VW/2+q[0]/q[2]*F, sy=VH/2-q[1]/q[2]*F; i?g.lineTo(sx,sy):g.moveTo(sx,sy); });
+  if(close) g.closePath();
+}
+function render3d(){
+  const d=Math.min(devicePixelRatio||1,2); VW=wc.clientWidth; VH=wc.clientHeight;
+  if(wc.width!==Math.round(VW*d)){ wc.width=Math.round(VW*d); wc.height=Math.round(VH*d); }
+  g.setTransform(d,0,0,d,0,0); g.fillStyle="#b4b8c0"; g.fillRect(0,0,VW,VH);
+  const [bx,bz]=P(bot.x,bot.y);
+  look[0]+=((follow?bx:0)-look[0])*.1; look[1]+=((follow?bz:0)-look[1])*.1;
+  F=VH/2/Math.tan(21*Math.PI/180);
+  const dist=follow?8:Math.max(28,41/(VW/VH)), sy=Math.sin(yaw), cy=Math.cos(yaw), sp=Math.sin(pitch), cp=Math.cos(pitch);
+  cam={p:[look[0]+sy*cp*dist, sp*dist, look[1]+cy*cp*dist], r:[cy,0,-sy], u:[-sy*sp,cp,-cy*sp], f:[-sy*cp,-sp,-cy*cp]};
+  const hw=W*C/2, hh=H*C/2;
+  g.fillStyle="#8d9199"; g.beginPath(); path3([[-hw,0,-hh],[hw,0,-hh],[hw,0,hh],[-hw,0,hh]],true); g.fill();
+  g.strokeStyle="#6f737d"; g.lineWidth=1; g.beginPath();
+  for(let x=-hw;x<=hw+.01;x+=1) path3([[x,0,-hh],[x,0,hh]]);
+  for(let z=-hh;z<=hh+.01;z+=1) path3([[-hw,0,z],[hw,0,z]]);
+  g.stroke();
+  g.strokeStyle="rgba(31,107,255,.3)"; g.beginPath();
+  scan.forEach(([x,y],i)=>{ if(i%2)return; const [a,b]=P(x,y); path3([[bx,.6,bz],[a,.6,b]]); }); g.stroke();
+  g.strokeStyle="#00ffd5"; g.lineWidth=3; g.beginPath();
+  path3([[bot.x,bot.y],...path].map(([x,y])=>{ const [a,b]=P(x,y); return [a,.03,b]; })); g.stroke();
+  if(goal){ const [a,b]=P(goal.x+.5,goal.y+.5); g.strokeStyle="#ff4fa3"; g.lineWidth=4; g.beginPath();
+    path3(Array.from({length:20},(_,i)=>[a+Math.cos(i/20*6.283)*.4,.04,b+Math.sin(i/20*6.283)*.4]),true); g.stroke(); }
+  if(!paused) spin+=.4;
+  const list=[...solids,robot()].map(s=>[toCam(s.c)[2],s]).sort((a,b)=>b[0]-a[0]);
+  g.lineWidth=.6; g.lineJoin="round";
+  for(const [,s] of list) for(const f of s.faces){
+    const v=f.v[0];
+    if(f.n[0]*(cam.p[0]-v[0])+f.n[1]*(cam.p[1]-v[1])+f.n[2]*(cam.p[2]-v[2])<=0) continue;
+    g.fillStyle=g.strokeStyle=`rgb(${f.c.map(c=>Math.min(255,c*f.k)|0)})`; g.beginPath(); path3(f.v,true); g.fill(); g.stroke();
+  }
+}
+wc.onpointerdown = e => { down=[e.clientX,e.clientY]; moved=false; wc.setPointerCapture(e.pointerId); };
+wc.onpointermove = e => { if(!down)return; const dx=e.clientX-down[0], dy=e.clientY-down[1]; if(!moved&&Math.hypot(dx,dy)<5)return; moved=true;
+  yaw-=dx*.006; pitch=Math.min(1.45,Math.max(.4,pitch+dy*.004)); down=[e.clientX,e.clientY]; if(paused)render3d(); };
+wc.onpointercancel = () => down=null;
+wc.onpointerup = e => { if(down&&!moved){ const r=wc.getBoundingClientRect(), sx=(e.clientX-r.left-VW/2)/F, sy=(VH/2-(e.clientY-r.top))/F;
+    const ray=[0,1,2].map(i=>cam.f[i]+cam.r[i]*sx+cam.u[i]*sy), t=-cam.p[1]/ray[1];
+    if(t>0) send(Math.floor((cam.p[0]+ray[0]*t)/C+W/2), Math.floor((cam.p[2]+ray[2]*t)/C+H/2)); } down=null; };
+
+function render(){ drawMap(); render3d(); }
+function reset(){ makeWorld(); rebuild(); lidar(); explore(); render(); }
+function toggle(){ paused=!paused; $("pause").textContent=paused?"Play":"Pause"; }
+$("pause").textContent=paused?"Play":"Pause"; $("pause").onclick=toggle; $("reset").onclick=reset;
+$("follow").onclick = e => { follow=!follow; e.target.setAttribute("aria-pressed",follow); };
+new IntersectionObserver(e=>visible=e[0].isIntersecting).observe(wc.closest(".sim"));
+addEventListener("resize",()=>render());
+reset();
+let last=0; (function loop(now=0){ if(visible&&now-last>30){ last=now; if(!paused)step(); render(); } requestAnimationFrame(loop); })();
+})();
+
+</script></body></html>
